@@ -4,7 +4,7 @@
 
 本示例从 TF 卡播放 **MP3**，屏幕上有音乐播放器界面：上一曲 / 暂停 / 下一曲、音量、浏览目录。声音从板上喇叭出来。当前目录里的歌播完会 **自动下一首**（目录内循环）。
 
-它 **不是** 视频播放器（那个是 `14` / `15`），也 **不是** 蓝牙音箱（那个是 `17_bt_audio`）。
+它 **不是** 视频播放器（那个是 `15_avi_player`），也 **不是** 蓝牙音箱（那个是 `17_bt_audio`）。
 
 ---
 
@@ -58,7 +58,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -91,7 +91,7 @@ idf.py --preview -p COMx flash monitor
 
 ## 你需要准备什么
 
-- 一块 **UES31S043H800V480C-U** 开发板。
+- 一块 **PLCM-UES31S101H1024V600C-U** 开发板。
 - 一根 USB 线：接 **CH340 调试口**（供电 + 烧录 + 看日志）。
 - 一张 **FAT32** TF 卡，插在板子卡槽里。
 - 卡上有 `.mp3`：可以放在 **根目录**，也可以放在 `music` 等子文件夹里。
@@ -137,7 +137,7 @@ idf.py --preview -p COMx flash monitor
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\16_sd_music
+cd <仓库目录>\examples\esp-idf\16_sd_music
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
@@ -197,7 +197,7 @@ E (xxx) i2s_common: i2s_channel_disable(...): the channel has not been enabled y
 |--------------|----------|----------|
 | 反复 `insert SD card` | 卡没插好，或不是 FAT32 | 重新插紧；电脑上看文件系统 |
 | 列表是空的 | 这个目录没有文件夹也没有 `.mp3` | 把 MP3 拷进根目录或 `music` |
-| 列表里有 `output.mp4` 但不显示 | 本示例只列出文件夹和 `.mp3` | 去测 `15_mp4_player` |
+| 列表里有 `output.mp4` 但不显示 | 本示例只列出文件夹和 `.mp3` | 本示例不支持 MP4，只播放 `.mp3` |
 | 日志在播但听不到 | 音量被拖到很小，或耳朵离得远 | 把滑条拖到 50 以上；把板子拿近 |
 | `player error` | 文件损坏或不是真 MP3 | 换一首普通 MP3 |
 | 中文歌名显示方块 | 少见，字体未编进固件 | 重启；仍不行把文件改成英文名 |

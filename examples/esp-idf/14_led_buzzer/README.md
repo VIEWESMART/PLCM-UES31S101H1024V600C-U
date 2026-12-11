@@ -56,7 +56,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -103,7 +103,7 @@ No buttons, SD card, or second USB cable.
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\13_led_buzzer
+cd <repo>\examples\esp-idf\14_led_buzzer
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```

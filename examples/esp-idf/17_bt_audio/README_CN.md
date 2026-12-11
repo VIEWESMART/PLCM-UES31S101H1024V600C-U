@@ -58,7 +58,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -96,7 +96,7 @@ idf.py --preview -p COMx flash monitor
 ```powershell
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
-cd E:\idf-debuging\02_s31_examples\bsp_verify\17_bt_audio
+cd <仓库目录>\examples\esp-idf\17_bt_audio
 $env:SDKCONFIG_DEFAULTS = "sdkconfig.defaults;sdkconfig.defaults.esp32s31.classic"
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
@@ -115,4 +115,4 @@ idf.py --preview -p COMx flash monitor
 - 手机连上之后：`Connection state changed: Connected`。
 - 手机播放音乐时，喇叭出声。搜不到名字时，先在手机里忽略旧配对，再搜 `S31-BT-AUDIO`。这是经典蓝牙，不是 BLE。
 
-本示例不强制插 TF 卡。AVI / MP4 / MP3 请用 `14_avi_player`、`15_mp4_player`、`16_sd_music`。
+本示例不强制插 TF 卡。AVI / MP3 请用 `15_avi_player`、`16_sd_music`。

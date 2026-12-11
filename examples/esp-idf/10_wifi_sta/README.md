@@ -1,4 +1,4 @@
-# 09_wifi_sta — join a Wi-Fi network
+# 10_wifi_sta — join a Wi-Fi network
 
 [中文](README_CN.md)
 
@@ -54,7 +54,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -105,7 +105,7 @@ About every 3 seconds it prints the name, signal, and channel:
 SSID=your-ap RSSI=-48 ch=6
 ```
 
-`RSSI` is negative. Closer to zero is stronger (-40 is better than -80). `Project name:` should be `09_wifi_sta`.
+`RSSI` is negative. Closer to zero is stronger (-40 is better than -80). `Project name:` should be `10_wifi_sta`.
 
 ## What failure looks like
 

@@ -6,7 +6,7 @@
 
 上一版用的是经典蓝牙 SPP。你的手机 `TT` 可以配对，但系统蓝牙打不开 SPP 串口（国产安卓很常见），所以会一直提示「连接失败」。现已改成手机能用的 **BLE UART**（Nordic UART，Serial Bluetooth Terminal 原生支持）。
 
-上一个示例 `10_ble_gatt` 是遥控器调音量；本示例是收发文字。两份固件不能同时存在。
+下一个示例 `12_ble_gatt` 是遥控器调音量；本示例是收发文字。两份固件不能同时存在。
 
 ## 安装开发环境（第一次必读）
 
@@ -58,7 +58,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -106,7 +106,7 @@ idf.py --preview -p COMx flash monitor
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\11_bt_spp
+cd <仓库目录>\examples\esp-idf\11_bt_spp
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
@@ -187,7 +187,7 @@ Serial Bluetooth Terminal 连上 Nordic UART 后，一般会自动打开通知�
 | App 里选了 Classic | 本固件是 BLE | 改成 **Bluetooth LE** |
 | 还在搜 `S31-BSP-SPP` | 旧名字 | 搜 **`S31-BSP-UART`**，并忘掉旧设备 |
 | 连上但没有回显 | 没打开 Notify | 断开重连，等看到 `echo ready` |
-| 想调音量 | 那是 HID | 烧 `10_ble_gatt` |
+| 想调音量 | 那是 HID | 烧 `12_ble_gatt` |
 | 想当音箱 | 那是 A2DP | 烧 `17_bt_audio` |
 
 ---

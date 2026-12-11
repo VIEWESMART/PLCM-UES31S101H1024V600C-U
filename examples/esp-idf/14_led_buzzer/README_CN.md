@@ -56,7 +56,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -103,7 +103,7 @@ idf.py --preview -p COMx flash monitor
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\13_led_buzzer
+cd <仓库目录>\examples\esp-idf\14_led_buzzer
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```

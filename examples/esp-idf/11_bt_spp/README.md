@@ -6,7 +6,7 @@ This example is a **BLE** wireless UART echo. Text from the phone is sent back a
 
 Classic Bluetooth SPP was tried first. The phone `TT` can pair, but Android Settings never opens the SPP port (common on many phones), so the UI keeps saying connection failed. The firmware is now **Nordic UART over BLE**, which Serial Bluetooth Terminal supports in Bluetooth LE mode.
 
-`10_ble_gatt` is a volume remote. This example exchanges text. The two images cannot coexist.
+`12_ble_gatt` is a volume remote. This example exchanges text. The two images cannot coexist.
 
 ## Install the tools (read this first)
 
@@ -58,7 +58,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -104,7 +104,7 @@ Do not tap Connect in system Bluetooth settings.
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\11_bt_spp
+cd <repo>\examples\esp-idf\11_bt_spp
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```

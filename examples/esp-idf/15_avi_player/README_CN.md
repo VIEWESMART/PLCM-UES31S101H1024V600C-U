@@ -4,7 +4,7 @@
 
 本示例把开发板当成一台 **AVI 播放器**：从 TF 卡读视频，画面显示在 1024×600 屏幕上，声音从板上喇叭出来。播完会 **自动从头再播**。
 
-它 **不是** 随便播网上电影的播放器，也 **不是** 下一个示例 `15_mp4_player`（那个播 MP4）。
+它 **不是** 随便播网上电影的播放器，也 **不能** 播 MP4。
 
 只能播这一种片子：
 
@@ -68,7 +68,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -101,7 +101,7 @@ idf.py --preview -p COMx flash monitor
 
 ## 你需要准备什么
 
-- 一块 **UES31S043H800V480C-U** 开发板。
+- 一块 **PLCM-UES31S101H1024V600C-U** 开发板。
 - 一根 USB 线：接板子上的 **CH340 调试口**（供电 + 烧录 + 看日志）。
 - 一张 **TF / microSD 卡**，电脑能认到，格式必须是 **FAT32**（不是 exFAT、不是 NTFS）。
 - 电脑已装好 ESP-IDF preview（本仓库目标芯片 `esp32s31`）。
@@ -176,7 +176,7 @@ ffmpeg -i 你的视频.mp4 -vf "fps=24,scale=1024:600:flags=lanczos" -c:v mjpeg 
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\14_avi_player
+cd <仓库目录>\examples\esp-idf\15_avi_player
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
@@ -238,12 +238,12 @@ GPIO47 是喇叭功放脚，和别的功能共用提示，实测能出声即可�
 |--------------|----------|----------|
 | 反复打印 `insert SD card` | 卡没插好，或不是 FAT32 | 重新插紧；在电脑上看文件系统 |
 | 反复打印 `no .avi on SD` | 根目录没有 `.avi`，或文件放进了文件夹 | 把 `output.avi` 放到打开卡盘符后的第一层 |
-| 列表里有 `output_hq.mp4` 但不播 | 本示例只认 `.avi` | 用 ffmpeg 转成 `output.avi`，或去测 `15_mp4_player` |
+| 列表里有 `output_hq.mp4` 但不播 | 本示例只认 `.avi` | 用 ffmpeg 转成 `output.avi` |
 | 有 `play` 但 `JPEG decode failed` / 花屏 | 不是 MJPEG，或分辨率太大 | 按第二步的 ffmpeg 命令重转，`scale=1024:600` |
 | 有画面没声音 | 音轨不是 PCM，或音量太小 | ffmpeg 必须带 `-c:a pcm_s16le`；耳朵靠近喇叭 |
 | `JPEG frame too large` | 单帧 JPEG 超过缓冲 | 降低分辨率或 `-q:v` 用更大数字（画质更差、文件更小） |
 | 烧录提示 COM 口 busy / 找不到 | 上一个 `idf.py monitor` 没关，或 CH340 掉了 | 关掉旧监视窗口，拔插调试 USB，等设备管理器再出现口 |
-| 想播 MP4 / MP3 | 换对应示例 | MP4 用 `15_mp4_player`，MP3 用 `16_sd_music` |
+| 想播 MP4 / MP3 | 格式不对或用错示例 | 本示例不支持 MP4，请先用 ffmpeg 转成 `.avi`；MP3 用 `16_sd_music` |
 
 ---
 

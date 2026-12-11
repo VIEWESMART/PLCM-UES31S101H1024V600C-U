@@ -4,7 +4,7 @@
 
 This app plays **MP3** from the TF card on the onboard speaker, with an on-screen player: previous / pause / next, volume, and folder browsing. When a track ends it **plays the next MP3 in the current folder** (loops the folder).
 
-It is **not** a video player (`14` / `15`) and **not** a Bluetooth speaker (`17_bt_audio`).
+It is **not** a video player (`15_avi_player`) and **not** a Bluetooth speaker (`17_bt_audio`).
 
 ---
 
@@ -58,7 +58,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -91,7 +91,7 @@ Steps and the log lines that mean success for this example start in the next sec
 
 ## What you need
 
-- One **UES31S043H800V480C-U** board.
+- One **PLCM-UES31S101H1024V600C-U** board.
 - One USB cable on the **CH340 debug port** (power + flash + log).
 - A **FAT32** TF card in the slot.
 - At least one `.mp3` in the **root** or in a folder such as `music/`.
@@ -135,7 +135,7 @@ Chinese file names are shown. Spaces and parentheses in names are OK.
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\16_sd_music
+cd <repo>\examples\esp-idf\16_sd_music
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
@@ -193,7 +193,7 @@ Landscape 1024×600:
 |--------------|--------------|------------|
 | Repeating `insert SD card` | Card not seated, or not FAT32 | Re-insert; check the filesystem on the PC |
 | Empty list | This folder has no directories and no `.mp3` | Copy MP3s to the root or `music` |
-| `output.mp4` on the card but not listed | This app only lists folders and `.mp3` | Use `15_mp4_player` |
+| `output.mp4` on the card but not listed | This app only lists folders and `.mp3` | MP4 is not supported; this app only plays `.mp3` |
 | Log plays but you hear nothing | Volume dragged down, or you are far away | Raise the slider above 50; hold the board closer |
 | `player error` | Corrupt file or not a real MP3 | Use a normal MP3 |
 | COM port busy / not found | Old monitor still open, or CH340 dropped | Close it, re-plug debug USB |

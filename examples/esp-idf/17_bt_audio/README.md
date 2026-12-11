@@ -54,7 +54,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -97,7 +97,7 @@ idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
 
-Clear `SDKCONFIG_DEFAULTS` before you build a BLE example (`10_ble_gatt` or `11_bt_spp`). Classic Bluetooth and BLE are different firmwares.
+Clear `SDKCONFIG_DEFAULTS` before you build a BLE example (`12_ble_gatt` or `11_bt_spp`). Classic Bluetooth and BLE are different firmwares.
 
 ## How to tell it worked
 

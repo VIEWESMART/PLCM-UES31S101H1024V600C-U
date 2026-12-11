@@ -1,5 +1,7 @@
 # 19_viewe_smarthome — VIEWE SmartHome Hub UI
 
+[English](README.md)
+
 把 VIEWE SmartHome Hub（10.1" 1024×600 智能中控）UI 移植到本板的验证工程。
 
 与 `18_lvgl`（LVGL Pro 导出的 EV/消息/智能家居示例）并列，**互不干扰**。
@@ -812,7 +814,7 @@ D:\WorkBuddyData\python\envs\default\Scripts\python.exe tools\add_icons.py
 
 ```powershell
 . D:\WorkBuddyData\scripts\idf_master_env.ps1        # IDF_PATH / 工具链 / ESP_IDF_VERSION=6.2.0
-cd E:\idf-debuging\bsp_ues31s101h1024v600c_u\examples\esp-idf\19_viewe_smarthome
+cd <仓库目录>\examples\esp-idf\19_viewe_smarthome
 idf.py --preview set-target esp32s31                 # --preview 必须在子命令前
 idf.py build                                         # v13 实测 bin 3.74MB（0x3bd330），factory 8MB 余 53%
 idf.py -p COMx flash monitor

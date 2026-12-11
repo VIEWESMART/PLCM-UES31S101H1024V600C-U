@@ -4,7 +4,7 @@
 
 This app turns the board into an **AVI player**. It reads a video from the TF card, shows it on the 1024×600 LCD, and plays sound on the onboard speaker. When the file ends it **loops from the start**.
 
-It is **not** a general movie player, and it is **not** `15_mp4_player` (that one plays MP4).
+It is **not** a general movie player, and it does **not** play MP4 files.
 
 Only this kind of clip works:
 
@@ -68,7 +68,7 @@ PowerShell alone is enough. You do not have to use VS Code. Both paths flash the
 ### Step 3 — flash and confirm the serial log
 
 1. Plug in the board. In Device Manager, under Ports, find **USB-SERIAL CH340** and note the port, for example `COM72`. Replace `COMx` in the commands below.
-2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `bsp_verify` folder.
+2. Open ESP-IDF PowerShell **in this example folder**. Do not build from the parent `esp-idf` folder.
 3. Run:
 
 ```powershell
@@ -101,7 +101,7 @@ Steps and the log lines that mean success for this example start in the next sec
 
 ## What you need
 
-- One **UES31S043H800V480C-U** board.
+- One **PLCM-UES31S101H1024V600C-U** board.
 - One USB cable on the **CH340 debug port** (power + flash + log).
 - A **TF / microSD** card the PC can see. The filesystem must be **FAT32** (not exFAT, not NTFS).
 - ESP-IDF preview installed (target `esp32s31`).
@@ -176,7 +176,7 @@ In PowerShell (paths match this repo):
 . C:\Espressif\tools\Microsoft.master.PowerShell_profile.ps1
 $env:PYTHONUTF8 = "1"
 Remove-Item Env:SDKCONFIG_DEFAULTS -ErrorAction SilentlyContinue
-cd E:\idf-debuging\02_s31_examples\bsp_verify\14_avi_player
+cd <repo>\examples\esp-idf\15_avi_player
 idf.py --preview set-target esp32s31
 idf.py --preview -p COMx flash monitor
 ```
@@ -238,12 +238,12 @@ Backlight only, or an SD file list with a frozen screen, is not a pass.
 |--------------|--------------|------------|
 | Repeating `insert SD card` | Card not seated, or not FAT32 | Re-insert; check the filesystem on the PC |
 | Repeating `no .avi on SD` | No `.avi` in the root, or it is inside a folder | Put `output.avi` on the first level of the drive |
-| `output_hq.mp4` listed but not played | This app only accepts `.avi` | Convert with ffmpeg, or use `15_mp4_player` |
+| `output_hq.mp4` listed but not played | This app only accepts `.avi` | Convert with ffmpeg |
 | `play` then `JPEG decode failed` / garbage | Not MJPEG, or the frame is too large | Re-encode with the ffmpeg line in step 2, `scale=1024:600` |
 | Picture but no sound | Audio is not PCM, or volume is low | ffmpeg must include `-c:a pcm_s16le`; hold the board near your ear |
 | `JPEG frame too large` | One JPEG frame is bigger than the buffer | Lower resolution or raise `-q:v` (worse quality, smaller frames) |
 | COM port busy / not found | An old `idf.py monitor` is still open, or CH340 dropped | Close the old monitor, re-plug debug USB, wait for the port |
-| Want MP4 / MP3 | Wrong example | MP4 → `15_mp4_player`; MP3 → `16_sd_music` |
+| Want MP4 / MP3 | Wrong format or wrong example | MP4 is not supported; convert it to `.avi` with ffmpeg. MP3 → `16_sd_music` |
 
 ---
 

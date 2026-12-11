@@ -1,4 +1,4 @@
-# 09_wifi_sta — 连接家里的 Wi-Fi
+# 10_wifi_sta — 连接家里的 Wi-Fi
 
 [English](README.md)
 
@@ -54,7 +54,7 @@ idf.py --preview --list-targets
 ### 第三步：烧录，并确认串口已经跑起来
 
 1. USB 线插上板子。打开「设备管理器 → 端口（COM 和 LPT）」，找到 **USB-SERIAL CH340**，记下端口，例如 `COM72`。下面命令里的 `COMx` 改成你的端口。
-2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `bsp_verify` 目录里编译。
+2. 在 **本示例文件夹** 里打开 ESP-IDF PowerShell。不要在上一级 `esp-idf` 目录里编译。
 3. 执行：
 
 ```powershell
@@ -105,7 +105,7 @@ got ip 192.168.1.23
 SSID=你的路由器名字 RSSI=-48 ch=6
 ```
 
-`RSSI` 一般是负数，越接近 0 信号越好（例如 -40 比 -80 好）。`Project name:` 应是 `09_wifi_sta`。
+`RSSI` 一般是负数，越接近 0 信号越好（例如 -40 比 -80 好）。`Project name:` 应是 `10_wifi_sta`。
 
 ## 失败时长什么样
 

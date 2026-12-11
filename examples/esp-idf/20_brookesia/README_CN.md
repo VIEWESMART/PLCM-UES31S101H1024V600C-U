@@ -1,5 +1,7 @@
 # 20_brookesia
 
+[English](README.md)
+
 在 UES31 1024×600 屏上启动乐鑫 ESP-Brookesia 0.8 的 System Super 壳：桌面、状态栏、应用列表。显示和触摸走本目录其它示例同一套 BSP（`bsp_display_start()`）。
 
 **需要 LVGL**：System Super 的 GUI 后端是 `brookesia_gui_lvgl`，BSP 通过 `esp_lvgl_adapter` 初始化 LVGL 9；没有 LVGL 跑不了壳。
@@ -11,7 +13,7 @@ idf.py --preview set-target esp32s31
 idf.py --preview -p COMx build flash monitor
 ```
 
-第一次会从组件仓库下载 Brookesia。`Project name:` 应为 `19_brookesia`。串口出现 `System Super ready, 1024x600` 后，屏幕上是系统桌面；启动器里有「系统信息」「氛围灯」「输入检测」「网络设置」。Native App 的 JSON 根必须用 `assets`（内含 `viewScreen` + `screenFlow`），不要用顶层 `screens`/`flows`。
+第一次会从组件仓库下载 Brookesia。`Project name:` 应为 `20_brookesia`。串口出现 `System Super ready, 1024x600` 后，屏幕上是系统桌面；启动器里有「系统信息」「氛围灯」「输入检测」「网络设置」。Native App 的 JSON 根必须用 `assets`（内含 `viewScreen` + `screenFlow`），不要用顶层 `screens`/`flows`。
 
 启动体验对齐乐鑫官方 System Super：`CONFIG_BROOKESIA_SYSTEM_SUPER_ENABLE_STARTUP_OVERLAY=y`，建壳期间保持 LVGL 运行，由 `system_core` 把 littlefs 里的 `system/super/startup` 挂到 `SystemTop`。
 
