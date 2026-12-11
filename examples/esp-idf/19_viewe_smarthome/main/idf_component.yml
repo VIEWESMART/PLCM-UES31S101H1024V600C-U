@@ -6,8 +6,3 @@ dependencies:
   espressif/esp_audio_simple_player: ^0.9.6~1
   viewesmart/bsp_ues31s101h1024v600c_u:
     version: "^1.0.0"
-    # override_path 是相对「本清单文件所在目录 main/」解析的，不是 project root！
-    # main/ 向上 4 级到仓库根（main -> 19_viewe_smarthome -> esp-idf -> examples -> 根）。
-    # 写 3 级会被解析到 examples/ 下（编译报 does not point to a directory 就是这个原因），
-    # 这也是其他示例全都用绝对路径的原因；这里用 ../../.../ 保留可移植性。
-    override_path: "../../../../bsp_ues31s101h1024v600c_u"

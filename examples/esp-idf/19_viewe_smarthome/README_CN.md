@@ -11,7 +11,7 @@
 ├── main/
 │   ├── main.c                 BSP 启动 + 加载页 + 调 UI；注册背光回调（亮度滑条真实调 PWM）
 │   ├── CMakeLists.txt         编译 ui_viewe/ 与字库，定义 UI_USE_REAL_FONTS=1
-│   ├── idf_component.yml      依赖 lvgl 9.5 / 本地 BSP（绝对 override_path）
+│   ├── idf_component.yml      依赖 lvgl 9.5 / 组件注册表 BSP viewesmart/bsp_ues31s101h1024v600c_u（^1.0.0，编译时自动下载）
 │   └── ui_viewe/              移植主体
 │       ├── ui_theme.h         设计令牌（颜色/圆角/投影/屏幕尺寸）
 │       ├── ui_common.c/.h     卡片 / 标题行 / pill / 开关 / 滑条 / 圆角照片 / 筹码（全部 flex 流式）

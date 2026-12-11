@@ -4,4 +4,3 @@ dependencies:
     version: "9.5.*"
   viewesmart/bsp_ues31s101h1024v600c_u:
     version: "^1.0.0"
-    override_path: "../../../../bsp_ues31s101h1024v600c_u"

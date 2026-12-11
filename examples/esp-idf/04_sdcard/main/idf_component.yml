@@ -2,4 +2,3 @@ dependencies:
   idf: ">=5.5.0"
   viewesmart/bsp_ues31s101h1024v600c_u:
     version: "^1.0.0"
-    override_path: "../../../../bsp_ues31s101h1024v600c_u"

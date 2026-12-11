@@ -4,7 +4,6 @@ dependencies:
   # 1024x600 RGB565 even though the component id still says 800x480.
   viewesmart/bsp_ues31s101h1024v600c_u:
     version: "^1.0.0"
-    override_path: "../../../../bsp_ues31s101h1024v600c_u"
   espressif/brookesia_system_super: "0.8.*"
   # SystemCore refuses to start unless a service named "Device" is registered.
   # Published 0.8.2 implements 9 functions; helper 0.8.5 declares 10.
