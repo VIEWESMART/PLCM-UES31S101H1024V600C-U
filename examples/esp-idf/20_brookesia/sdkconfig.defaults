@@ -1,0 +1,103 @@
+CONFIG_IDF_TARGET="esp32s31"
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_320=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_200M=y
+# Flash and PSRAM are separate buses. The RGB controller already fills PSRAM
+# while LVGL paints the other framebuffer.
+# CONFIG_SPIRAM_XIP_FROM_PSRAM is not set
+# Brookesia keeps thousands of small C++ objects alive. Sending those to
+# internal DRAM fragments it until FreeRTOS cannot create another mutex
+# (abort in locks.c) even though a 32-bit IRAM block is still free.
+# DMA, task stacks and libc locks allocate internal memory explicitly.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
+# Carve a larger internal DMA/lock pool. 32KB was exhausted during System
+# Super start (pthread_cond -> lock_init_generic abort). Official S31
+# Brookesia boards use ~96KB; keep a bit more headroom for RGB bounce DMA.
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=131072
+CONFIG_LITTLEFS_MALLOC_STRATEGY_SPIRAM_PREFER=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_TASK_WDT_EN=n
+
+# This board does not need the USB bridge for the shell. The Serial/JTAG
+# path alone reserves a 32KB RX buffer in internal RAM.
+# CONFIG_BROOKESIA_SERVICE_USB_ENABLE_AUTO_REGISTER is not set
+# CONFIG_BROOKESIA_SYSTEM_CORE_ENABLE_USB_BRIDGE is not set
+
+# Wi-Fi HAL comes from brookesia_hal_adaptor. Keep buffers modest for DRAM.
+# Pin Wi-Fi off CPU0: LVGL/RGB flush must stay on core 0 on this S31 board.
+CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_1=y
+CONFIG_BROOKESIA_SERVICE_WIFI_WORKER_0_CORE_ID=1
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=6
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_RX_BA_WIN=4
+CONFIG_ESP_WIFI_TX_BA_WIN=4
+
+# Official HAL backends (KV via NVS, Wi-Fi + Connectivity). Display HAL is
+# the local BSP wrapper in main/board_display.cpp — do not enable adaptor LCD.
+CONFIG_BROOKESIA_HAL_ADAPTOR_ENABLE_STORAGE_DEVICE=y
+CONFIG_BROOKESIA_HAL_ADAPTOR_STORAGE_ENABLE_KEY_VALUE_IMPL=y
+# CONFIG_BROOKESIA_HAL_ADAPTOR_STORAGE_ENABLE_FILE_SYSTEM_IMPL is not set
+CONFIG_BROOKESIA_HAL_ADAPTOR_ENABLE_WIFI_DEVICE=y
+# CONFIG_BROOKESIA_HAL_ADAPTOR_ENABLE_DISPLAY_DEVICE is not set
+# Wi-Fi HAL event handler needs a larger system event task stack.
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+# Display service applies backlight on start. Official default is off (for
+# boards that light the panel later); this BSP already turns backlight on in
+# bsp_display_start(), so keep it on or the screen goes black ~13s after boot.
+CONFIG_BROOKESIA_SERVICE_DISPLAY_BACKLIGHT_DEFAULT_ON=y
+
+# One draw unit, and the LVGL task stays on CPU0 (set by the BSP). A second
+# core's data cache is not written back by the RGB flush on this chip.
+CONFIG_LV_OS_NONE=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=1
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_COLOR_DEPTH=16
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_DEF_REFR_PERIOD=33
+CONFIG_LV_OBJ_STYLE_CACHE=y
+CONFIG_LV_TXT_ENC_UTF8=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_PRINTF=y
+
+# Shell fonts and images.
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FREETYPE=y
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_DECODER=y
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FS=y
+CONFIG_LV_USE_FREETYPE=y
+CONFIG_LV_FREETYPE_USE_LVGL_PORT=y
+CONFIG_LV_USE_FS_MEMFS=y
+CONFIG_LV_FS_MEMFS_LETTER=77
+# Brookesia selects these drivers. Letter 0 does not compile.
+CONFIG_LV_FS_STDIO_LETTER=65
+CONFIG_LV_FS_POSIX_LETTER=66
+CONFIG_LV_USE_LODEPNG=y
+CONFIG_LV_CACHE_DEF_SIZE=512000
+CONFIG_LV_IMAGE_HEADER_CACHE_DEF_CNT=16
+
+# Skip the launch animation until apps are filled in. It needs extra PSRAM.
+CONFIG_BROOKESIA_SYSTEM_SUPER_ENABLE_APP_LAUNCH_ANIMATION=n
+# Shell UI runs on these workers. Keep every worker on CPU0, below the LVGL
+# task (priority 4). A worker on CPU1 faults on the first thread_local touch,
+# and a worker above the LVGL task can stall the panel on a white screen.
+CONFIG_BROOKESIA_SYSTEM_CORE_WORKER_PRIORITY=3
+CONFIG_BROOKESIA_SYSTEM_CORE_WORKER_0_CORE_ID=0
+CONFIG_BROOKESIA_SYSTEM_CORE_WORKER_1_CORE_ID=0
+CONFIG_BROOKESIA_SYSTEM_CORE_WORKER_2_CORE_ID=0
+# Official System Super boot UX: mount super/startup while the Shell builds.
+# Requires LVGL to keep running (do not esp_lv_adapter_pause around init).
+CONFIG_BROOKESIA_SYSTEM_SUPER_ENABLE_STARTUP_OVERLAY=y
+CONFIG_BROOKESIA_UTILS_LOG_ENABLE_FILE_AND_LINE=n
+CONFIG_BROOKESIA_UTILS_LOG_ENABLE_FUNCTION_NAME=n

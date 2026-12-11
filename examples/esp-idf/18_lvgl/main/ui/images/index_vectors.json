@@ -1,0 +1,251 @@
+[
+  {
+    "nodeId": "15:60",
+    "nodeName": "icon",
+    "name": "image_icon_1560",
+    "svgPath": "vectors/15_60.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_1560.png"
+  },
+  {
+    "nodeId": "15:61",
+    "nodeName": "icon",
+    "name": "image_icon_1561",
+    "svgPath": "vectors/15_61.svg",
+    "width": 32,
+    "height": 32,
+    "aliasNodeIds": [
+      "38:331"
+    ],
+    "pngPath": "images/icon_1561.png"
+  },
+  {
+    "nodeId": "63:44",
+    "nodeName": "icon_wifi",
+    "name": "image_icon_wifi_6344",
+    "svgPath": "vectors/63_44.svg",
+    "width": 74,
+    "height": 53,
+    "pngPath": "images/icon_wifi_6344.png"
+  },
+  {
+    "nodeId": "39:447",
+    "nodeName": "icon_inbox",
+    "name": "image_icon_inbox_39447",
+    "svgPath": "vectors/39_447.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_inbox_39447.png"
+  },
+  {
+    "nodeId": "39:456",
+    "nodeName": "icon_contacts",
+    "name": "image_icon_contacts_39456",
+    "svgPath": "vectors/39_456.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_contacts_39456.png"
+  },
+  {
+    "nodeId": "39:453",
+    "nodeName": "icon_contact",
+    "name": "image_icon_contact_39453",
+    "svgPath": "vectors/39_453.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_contact_39453.png"
+  },
+  {
+    "nodeId": "40:509",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40509",
+    "svgPath": "vectors/40_509.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40509.png"
+  },
+  {
+    "nodeId": "40:515",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40515",
+    "svgPath": "vectors/40_515.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40515.png"
+  },
+  {
+    "nodeId": "40:615",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40615",
+    "svgPath": "vectors/40_615.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40615.png"
+  },
+  {
+    "nodeId": "40:618",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40618",
+    "svgPath": "vectors/40_618.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40618.png"
+  },
+  {
+    "nodeId": "40:625",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40625",
+    "svgPath": "vectors/40_625.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40625.png"
+  },
+  {
+    "nodeId": "40:628",
+    "nodeName": "icon_button",
+    "name": "image_icon_button_40628",
+    "svgPath": "vectors/40_628.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_40628.png"
+  },
+  {
+    "nodeId": "40:512",
+    "nodeName": "icon_button_filled",
+    "name": "image_icon_button_filled_40512",
+    "svgPath": "vectors/40_512.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_button_filled_40512.png"
+  },
+  {
+    "nodeId": "19:110",
+    "nodeName": "icon_smart_home",
+    "name": "image_icon_smart_home_19110",
+    "svgPath": "vectors/19_110.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_smart_home_19110.png"
+  },
+  {
+    "nodeId": "19:113",
+    "nodeName": "icon_messages",
+    "name": "image_icon_messages_19113",
+    "svgPath": "vectors/19_113.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_messages_19113.png"
+  },
+  {
+    "nodeId": "38:345",
+    "nodeName": "icon_range",
+    "name": "image_icon_range_38345",
+    "svgPath": "vectors/38_345.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_range_38345.png"
+  },
+  {
+    "nodeId": "38:355",
+    "nodeName": "icon_chart",
+    "name": "image_icon_chart_38355",
+    "svgPath": "vectors/38_355.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_chart_38355.png"
+  },
+  {
+    "nodeId": "39:463",
+    "nodeName": "icon_temp",
+    "name": "image_icon_temp_39463",
+    "svgPath": "vectors/39_463.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_temp_39463.png"
+  },
+  {
+    "nodeId": "39:459",
+    "nodeName": "icon_weather",
+    "name": "image_icon_weather_39459",
+    "svgPath": "vectors/39_459.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_weather_39459.png"
+  },
+  {
+    "nodeId": "40:622",
+    "nodeName": "icon_pause",
+    "name": "image_icon_pause_40622",
+    "svgPath": "vectors/40_622.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_pause_40622.png"
+  },
+  {
+    "nodeId": "83:41",
+    "nodeName": "icon_play",
+    "name": "image_icon_play_8341",
+    "svgPath": "vectors/83_41.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_play_8341.png"
+  },
+  {
+    "nodeId": "40:636",
+    "nodeName": "icon_spotify",
+    "name": "image_icon_spotify",
+    "svgPath": "vectors/40_636.svg",
+    "width": 32,
+    "height": 32,
+    "pngPath": "images/icon_spotify.png"
+  },
+  {
+    "nodeId": "2078:240",
+    "nodeName": "icon_wifi",
+    "name": "image_icon_wifi",
+    "svgPath": "vectors/2078_240.svg",
+    "width": 36,
+    "height": 25,
+    "pngPath": "images/icon_wifi.png"
+  },
+  {
+    "nodeId": "2078:104",
+    "nodeName": "icon_back",
+    "name": "image_icon_back_078104",
+    "svgPath": "vectors/2078_104.svg",
+    "width": 40,
+    "height": 40,
+    "pngPath": "images/icon_back_078104.png"
+  },
+  {
+    "nodeId": "I2078:136;2078:90",
+    "nodeName": "icon",
+    "name": "image_icon_207890",
+    "svgPath": "vectors/I2078_136_2078_90.svg",
+    "width": 32,
+    "height": 32,
+    "aliasNodeIds": [
+      "2078:90"
+    ],
+    "pngPath": "images/icon_207890.png"
+  },
+  {
+    "nodeId": "2078:67",
+    "nodeName": "Vector",
+    "name": "image_vec_2078_67",
+    "svgPath": "vectors/2078_67.svg",
+    "width": 28,
+    "height": 28,
+    "pngPath": "images/vec_2078_67.png"
+  },
+  {
+    "nodeId": "2078:80",
+    "nodeName": "Vector",
+    "name": "image_vec_2078_80",
+    "svgPath": "vectors/2078_80.svg",
+    "width": 25,
+    "height": 27,
+    "pngPath": "images/vec_2078_80.png"
+  }
+]

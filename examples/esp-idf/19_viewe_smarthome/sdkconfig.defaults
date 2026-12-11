@@ -1,0 +1,138 @@
+CONFIG_IDF_TARGET="esp32s31"
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_320=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_200M=y
+# Keep code on the flash bus. S31 flash and PSRAM are separate, and the RGB
+# controller already saturates PSRAM while LVGL paints the other framebuffer.
+# CONFIG_SPIRAM_XIP_FROM_PSRAM is not set
+# 8 KB -> 2 KB：GMF（音频解码 pipeline）的 payload 缓冲是若干个 4–8 KB 的块，
+# 阈值 8 KB 时它们全部落在内部 RAM（实测吃掉 88 KB）；降到 2 KB 后这些大块
+# 会优先走 PSRAM，内部 RAM 留给 Wi-Fi / SDMMC 的 DMA 描述符。
+# LVGL 的对象是小分配（几百字节），仍在内部 RAM，渲染性能不受影响。
+# 真正需要 DMA 的缓冲由驱动显式用 heap_caps_malloc(MALLOC_CAP_DMA) 申请，
+# 不经过这个阈值。
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=2048
+# One draw unit on the LVGL task. A second core writes its own data cache,
+# and the RGB flush only writebacks CPU0, which shows up as a drifting tear.
+CONFIG_LV_OS_NONE=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=1
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# 现场 PANIC 后把 backtrace 落到 coredump 分区（见 partitions.csv），
+# 离线 espcoredump.py info_corefile 取回，不用守着串口抓现场。
+CONFIG_ESP_COREDUMP_ENABLE=y
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+# IDF 6.2 已固定为 ELF + CRC32，不再提供 DATA_FORMAT/CHECKSUM 两个 Kconfig。
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=32000
+CONFIG_FREERTOS_HZ=1000
+# 任务看门狗保持开启（此前整关了，复位日志里 TASK_WDT 的定性分支
+# 永远不会命中，异常会以更隐蔽的方式表现）。但不监控 idle 任务：
+# LVGL 渲染任务钉在 CPU0，连续动画期间 CPU0 idle 确实可能长时间不跑，
+# 监控 idle 会误触发。net_task 由 esp_task_wdt_add() 显式纳入监控。
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+# 16ms（≈60Hz 请求）而不是默认 33ms：
+#   LVGL 的刷新定时器周期直接叠加在「触摸采样 + 渲染 + 等 VSYNC 交换」之上，
+#   33ms 时一次点按从按下到画面变化最长要 33(等定时器) + 33(触摸采样)
+#   + 渲染 + 最多一帧 VSYNC(21ms) ≈ 90ms，手感就是「迟一下」。
+#   降到 16ms 后同样路径只剩一半等待；没有脏区时 lv_timer_handler 直接返回，
+#   空闲不会再画帧，所以不会增加常态功耗。
+CONFIG_LV_DEF_REFR_PERIOD=16
+# 卡片投影（shadow_width 最大 34 + 圆角最大 20 => corner_size 54）每次局部
+# 重绘都要现算一次圆角高斯模糊，这是卡片滑动/切页时最大的一块纯计算开销。
+# 缓存只存「一个圆角」的模糊结果，全站卡片参数一致，命中率 100%。
+# 注意：这个值的单位是「像素边长」，RAM 开销是它的 平方（cache[SIZE][SIZE]），
+# 不是字节数 —— 填 8192 会开出 64 MB 直接把内部 DRAM 撑爆（链接期报
+# sram_seg overflowed by 66758976 bytes）。64 => 64*64 = 4 KB。
+# 取值只需 >= 最大 corner_size（54），超出只是不缓存，不影响正确性。
+CONFIG_LV_DRAW_SW_SHADOW_CACHE_SIZE=64
+CONFIG_LV_OBJ_STYLE_CACHE=y
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_COLOR_DEPTH=16
+# CONFIG_LV_USE_DEMO_WIDGETS 与本工程无关，不编译官方 demo，省编译时间与 flash。
+# CONFIG_LV_USE_PRIVATE_API 已确认无人依赖（工程与 managed_components 均未
+# 包含 lvgl_private.h），保持关闭，避免升级 LVGL 时踩内部结构变更。
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_FONT_COMPRESSED=y
+CONFIG_LV_USE_FS_MEMFS=y
+CONFIG_LV_FS_MEMFS_LETTER=77
+CONFIG_LV_USE_TRANSLATION=y
+
+# ---------------- RGB 屏时序：Wi-Fi 开启后必须打开 ----------------
+# 这块屏是 fb_in_psram=1 + bounce buffer(30 行)，靠 GDMA EOF 中断从 PSRAM
+# 往内部 bounce buffer 搬像素。Wi-Fi 一跑就有 NVS/PHY 的 flash 写，
+# flash 写期间 cache 被关，ISR 代码若在 flash 里就执行不了 -> 供像素断流
+# -> 撕裂 / 漂屏。IDF 官方解法就是把这个 ISR 放进 IRAM。
+CONFIG_LCD_RGB_ISR_IRAM_SAFE=y
+# IRAM-safe 只解决「ISR 代码在 cache 禁用期间可执行」，不解决「ISR 读 PSRAM 帧
+# 缓冲」：flash 擦写期间 cache 被禁用，CPU 访问 cache 映射的 PSRAM 会直接
+# Cache access error 崩溃（典型触发：PHY 全量校准往 NVS 写多页 blob，
+# bounce ISR 每 ~0.3ms 就要 memcpy 一次 PSRAM 帧缓冲 → 必撞）。
+# 开 flash 自动挂起：cache 访问到来时暂停擦写、先服务读取、再恢复。
+# 注意：要求 flash 芯片支持 suspend（本板识别为 generic，实测为准；
+# 若写 NVS 报错/掉数据，回退方案是关掉上面的 IRAM_SAFE，接受写 NVS
+# 瞬间的轻微撕裂——ISR 在 flash 里暂时跑不了，只是画面抖，不会崩）。
+CONFIG_SPI_FLASH_AUTO_SUSPEND=y
+# LVGL 刷新任务被钉死在 CPU0（BSP：只有 CPU0 的 L1 writeback 会发布帧缓冲脏行），
+# 把 Wi-Fi / LWIP 的高优先级任务全部赶到 CPU1，别抢 CPU0 的 VSYNC 交换窗口。
+CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_1=y
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU1=y
+# SD Host SDMMC：Wi-Fi 写 NVS / PHY 校准数据时 cache 被禁用。
+# 本版 IDF 的 sd_host_isr 仍在 .flash.text（无 IRAM_ATTR / ESP_INTR_FLAG_IRAM），
+# 这个选项只把控制结构 / 事件队列改从内部 RAM 分配，避免 cache 禁用期间访问 PSRAM。
+# 真正的避让靠 main.c 里「等 SD 卡挂载完再 net_start()」的启动时序错开。
+CONFIG_SD_HOST_SDMMC_ISR_CACHE_SAFE=y
+
+# ---------------- SD 卡 MP3 播放（sd_player.c / esp_audio_simple_player） ----------------
+# 中文文件名需要长文件名 + UTF-8 编码，否则扫到的曲名会变成问号
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+# 解码输出统一成 48k / 立体声 / 16bit，与 BSP 的 I2S 默认时钟、ES8389 codec 对齐
+CONFIG_ESP_AUDIO_SIMPLE_PLAYER_FILE_EN=y
+CONFIG_ESP_AUDIO_SIMPLE_PLAYER_RESAMPLE_EN=y
+CONFIG_AUDIO_SIMPLE_PLAYER_RESAMPLE_DEST_RATE=48000
+CONFIG_ESP_AUDIO_SIMPLE_PLAYER_CH_CVT_EN=y
+CONFIG_AUDIO_SIMPLE_PLAYER_CH_CVT_DEST=2
+CONFIG_ESP_AUDIO_SIMPLE_PLAYER_BIT_CVT_EN=y
+CONFIG_AUDIO_SIMPLE_PLAYER_BIT_CVT_DEST_16BIT=y
+# 不需要 HTTP / 内嵌 flash 数据源，省 flash
+# CONFIG_ESP_AUDIO_SIMPLE_PLAYER_HTTP_EN is not set
+# CONFIG_ESP_AUDIO_SIMPLE_PLAYER_EMBED_FLASH_EN is not set
+
+# ---------------- Wi-Fi / 网络时间 / 时区 ----------------
+# 【内部 RAM 告急的根因与对策】
+# 上电日志：codec 初始化前内部堆 170 KB，esp_audio_simple_player_new 之后只剩
+# 82 KB。Wi-Fi（STA + WPA3 + lwip）还要 60–80 KB，SDMMC 的 DMA 描述符也要
+# 从内部 RAM 拿，于是三家抢 82 KB：
+#   E SD_HOST: no mem for dma descriptors / no mem for sd host controller context
+#   -> SD 卡永远「未插卡」；net_task 的 8 KB 栈也抢不到 -> 任务没建起来，
+#      命令队列没人消费 -> 界面永远停在「正在扫描」。
+# 对策一：允许 Wi-Fi / lwip 的收发缓冲落在 PSRAM（官方就是为这种
+# 「PSRAM 大、内部 RAM 小」的屏板准备的），能省下 40 KB 量级的内部 RAM。
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# 对策二：本工程只做 STA 扫描 + 一路 SNTP，不需要默认的 10/32/32 缓冲深度。
+# 减到 6/16/16 再省约 15 KB 内部 RAM，对扫描与校时没有可感知影响。
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=6
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+# RX Block Ack 窗口必须 <= 2 * STATIC_RX_BUFFER_NUM（即 12）。
+# IDF master 默认值为 16，全新生成 sdkconfig 时会触发 wifi_init.c 的 #error，这里固定为原工程使用的 2。
+CONFIG_ESP_WIFI_RX_BA_WIN=2
+CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=16
+# 三个 NTP 服务器（阿里 / NTP Pool / Cloudflare），国内解析不到也会自动落到下一个
+CONFIG_LWIP_SNTP_MAX_SERVERS=3
+CONFIG_LWIP_SNTP_UPDATE_DELAY=3600000
+# Wi-Fi 常开：面板一直在线，关掉省电模式让 SNTP 与推送更及时
+CONFIG_ESP_WIFI_ENABLED=y

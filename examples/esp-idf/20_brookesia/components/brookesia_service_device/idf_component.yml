@@ -1,0 +1,14 @@
+dependencies:
+  espressif/brookesia_service_helper:
+    require: public
+    version: 0.8.*
+description: ESP-Brookesia device control service which provides application-layer
+  access to HAL-backed control and status interfaces.
+  Local copy adds GetExpansionModuleInfos so it matches service_helper 0.8.5.
+issues: https://github.com/espressif/esp-brookesia/issues
+repository: git://github.com/espressif/esp-brookesia.git
+repository_info:
+  commit_sha: e9f22576bb4d19ca190a8105134010d514574a6b
+  path: service/system/brookesia_service_device
+url: https://github.com/espressif/esp-brookesia/tree/master/service/system/brookesia_service_device
+version: 0.8.2

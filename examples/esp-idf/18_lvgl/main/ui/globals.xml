@@ -1,0 +1,247 @@
+<globals>
+  <api>
+    <!-- Add <enumdefs> here -->
+  </api>
+
+  <consts>
+    <!-- ────────────────── <lvgl-figma-flow begin="consts"/> ───────────────────
+         Regenerated on each export. Add your own entries outside the fence. -->
+
+    <color name="const_active_menu_color_global" value="0xBD7C0C" />
+    <color name="const_menu_item_color_global" value="0x484242" />
+    <color name="const_lightgreen_global" value="0xE3F5DB" />
+    <color name="const_lightblue_global" value="0xDDE5F2" />
+    <color name="const_darkyellow_global" value="0xF6EAB8" />
+    <color name="const_mediumgreen_global" value="0x98D79A" />
+    <color name="const_mediumblue_global" value="0xC0D4F4" />
+    <color name="const_darkbrightblur_global" value="0x003199" />
+    <color name="const_darkgreen_global" value="0x0E3E02" />
+    <color name="const_white_global" value="0xFFFFFF" />
+    <color name="const_baselib_accent_global" value="0x70609C" />
+    <color name="const_baselib_accent_text_global" value="0xFFFFFF" />
+    <int name="const_baselib_radius_global" value="8" />
+    <int name="const_baselib_unit_sm_global" value="4" />
+
+    <!-- ─────────────────── <lvgl-figma-flow end="consts"/> ──────────────────── -->
+    <!-- Add <px>, <int>, <color> etc here -->
+  </consts>
+
+  <subjects>
+    <!-- ───────────────── <lvgl-figma-flow begin="subjects"/> ──────────────────
+         Regenerated on each export. Add your own entries outside the fence. -->
+
+    <int name="subject_battery_pct" value="78" />
+    <int name="subject_vacuum_battery_pct" value="16" />
+
+    <!-- ────────────────── <lvgl-figma-flow end="subjects"/> ─────────────────── -->
+    <!-- Add <int>, <string>, or <float> subjects here -->
+  </subjects>
+
+  <images>
+    <!-- ────────────────── <lvgl-figma-flow begin="images"/> ───────────────────
+         Regenerated on each export. Add your own entries outside the fence. -->
+
+    <data name="image_img_1490ed9d" src_path="images/img_1490ed9d.png" color_format="rgb565" />
+    <data
+      name="image_sidebar_552343_240x120"
+      src_path="images/image_sidebar_552343_240x120.png"
+      color_format="rgb565" />
+    <data name="image_car_small" src_path="images/car_small.png" color_format="rgb565" />
+    <data name="image_avatar_lisa" src_path="images/image_avatar_lisa.png" color_format="rgb565" />
+    <data name="image_car_large" src_path="images/car_large.png" color_format="rgb565" />
+    <data name="image_7" src_path="images/image_7.png" color_format="rgb565a8" />
+    <data name="image_8" src_path="images/image_8.png" color_format="rgb565a8" />
+    <data name="image_img_610932fc" src_path="images/img_610932fc.png" color_format="rgb565a8" />
+    <data name="image_sidebar_19228" src_path="images/sidebar_19228.png" color_format="rgb565a8" />
+    <data
+      name="image_gemini_generated_image_brfua5brfua5brfu_1_19100"
+      src_path="images/gemini_generated_image_brfua5brfua5brfu_1_19100.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_gemini_generated_image_brfua5brfua5brfu_1_39415"
+      src_path="images/gemini_generated_image_brfua5brfua5brfu_1_39415.png"
+      color_format="rgb565a8" />
+    <data name="image_img_b104a28a" src_path="images/img_b104a28a.png" color_format="rgb565" />
+    <data name="image_icon_1560" src_path="images/icon_1560.png" color_format="rgb565a8" />
+    <data name="image_icon_1561" src_path="images/icon_1561.png" color_format="rgb565a8" />
+    <data
+      name="image_icon_wifi_6344"
+      src_path="images/icon_wifi_6344.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_inbox_39447"
+      src_path="images/icon_inbox_39447.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_contacts_39456"
+      src_path="images/icon_contacts_39456.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_contact_39453"
+      src_path="images/icon_contact_39453.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40509"
+      src_path="images/icon_button_40509.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40515"
+      src_path="images/icon_button_40515.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40615"
+      src_path="images/icon_button_40615.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40618"
+      src_path="images/icon_button_40618.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40625"
+      src_path="images/icon_button_40625.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_40628"
+      src_path="images/icon_button_40628.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_button_filled_40512"
+      src_path="images/icon_button_filled_40512.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_smart_home_19110"
+      src_path="images/icon_smart_home_19110.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_messages_19113"
+      src_path="images/icon_messages_19113.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_range_38345"
+      src_path="images/icon_range_38345.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_chart_38355"
+      src_path="images/icon_chart_38355.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_temp_39463"
+      src_path="images/icon_temp_39463.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_weather_39459"
+      src_path="images/icon_weather_39459.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_pause_40622"
+      src_path="images/icon_pause_40622.png"
+      color_format="rgb565a8" />
+    <data
+      name="image_icon_play_8341"
+      src_path="images/icon_play_8341.png"
+      color_format="rgb565a8" />
+    <data name="image_icon_spotify" src_path="images/icon_spotify.png" color_format="rgb565a8" />
+    <data name="image_icon_wifi" src_path="images/icon_wifi.png" color_format="rgb565a8" />
+    <data
+      name="image_icon_back_078104"
+      src_path="images/icon_back_078104.png"
+      color_format="rgb565a8" />
+    <data name="image_icon_207890" src_path="images/icon_207890.png" color_format="rgb565a8" />
+    <data name="image_vec_2078_67" src_path="images/vec_2078_67.png" color_format="rgb565a8" />
+    <data name="image_vec_2078_80" src_path="images/vec_2078_80.png" color_format="rgb565a8" />
+
+    <!-- ─────────────────── <lvgl-figma-flow end="images"/> ──────────────────── -->
+    <!-- Add <file> or <data> tags here -->
+  </images>
+
+  <fonts>
+    <!-- ─────────────────── <lvgl-figma-flow begin="fonts"/> ───────────────────
+         Regenerated on each export. Add your own entries outside the fence. -->
+
+    <bin
+      name="font_outfit_medium_64"
+      size="64"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+    <bin
+      name="font_outfit_medium_20"
+      size="20"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F" />
+    <bin
+      name="font_outfit_medium_16"
+      size="16"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F" />
+    <bin
+      name="font_outfit_medium_14"
+      size="14"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F" />
+    <bin
+      name="font_outfit_regular_96"
+      size="96"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Regular.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+    <bin
+      name="font_outfit_medium_32"
+      size="32"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+    <bin
+      name="font_outfit_regular_64"
+      size="64"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Regular.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+    <bin
+      name="font_outfit_semibold_12"
+      size="12"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-SemiBold.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+    <bin
+      name="font_outfit_medium_48"
+      size="48"
+      bpp="4"
+      as_file="true"
+      src_path="fonts/Outfit-Medium.ttf"
+      range="0x20-0x7F, 0xA0-0xFF, 0x0100-0x017F, 0x2000-0x206F" />
+
+    <!-- ──────────────────── <lvgl-figma-flow end="fonts"/> ──────────────────── -->
+    <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
+  </fonts>
+
+  <styles>
+    <!-- ────────────────── <lvgl-figma-flow begin="styles"/> ───────────────────
+         Regenerated on each export. Add your own entries outside the fence. -->
+
+    <style name="style_pagetitle_global" text_font="font_outfit_medium_64" />
+    <style name="style_cardtitle_global" text_font="font_outfit_medium_20" />
+    <style name="style_cardtitlesmall_global" text_font="font_outfit_medium_16" />
+    <style name="style_cardsmallsubtitle_global" text_font="font_outfit_medium_14" />
+    <style
+      name="style_screen_base_global"
+      border_width="0"
+      radius="0"
+      shadow_width="0"
+      shadow_opa="0" />
+
+    <!-- ─────────────────── <lvgl-figma-flow end="styles"/> ──────────────────── -->
+    <!-- Add <style> tags here -->
+  </styles>
+</globals>

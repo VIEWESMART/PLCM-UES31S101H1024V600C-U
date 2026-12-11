@@ -1,0 +1,33 @@
+# esp_lvgl_adapter 0.7.3: allocate the v9 display-bridge context in internal RAM
+#
+# Symptom (CONFIG_LCD_RGB_ISR_IRAM_SAFE=y + CONFIG_SPIRAM=y):
+#   E lcd.rgb: esp_lcd_rgb_panel_register_event_callbacks(519): user context not in internal RAM
+#   W esp_lvgl:bridge_v9: register panel callbacks failed (258)
+#   E bsp_lvgl: register RGB display failed  ->  bsp_display_start() fails
+#
+# Apply from the project root (project root = this example directory):
+#   git apply patches/esp_lvgl_adapter-internal-ctx.patch
+#   patch -p1 < patches/esp_lvgl_adapter-internal-ctx.patch
+#
+# managed_components/ is regenerated when the component is re-downloaded
+# (deleted dir or version bump), so re-apply the patch afterwards.
+
+--- a/managed_components/espressif__esp_lvgl_adapter/src/display/bridge/v9/lvgl_bridge_v9.c
++++ b/managed_components/espressif__esp_lvgl_adapter/src/display/bridge/v9/lvgl_bridge_v9.c
+@@ -1082,7 +1082,15 @@
+     (void)cfg;
+     return NULL;
+ #else
+-    esp_lv_adapter_display_bridge_v9_t *impl = calloc(1, sizeof(*impl));
++    /* This struct is handed to esp_lcd_*_panel_register_event_callbacks() as
++     * user_ctx. When CONFIG_LCD_RGB_ISR_IRAM_SAFE is enabled esp_lcd rejects a
++     * user_ctx outside internal RAM (esp_ptr_internal check) with
++     * ESP_ERR_INVALID_ARG, and that would abort display bring-up.
++     * sizeof(*impl) is ~2.6 KB, i.e. above CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL,
++     * so a plain calloc() would be served from PSRAM. Allocate it explicitly
++     * from internal RAM. (Local patch, see patches/esp_lvgl_adapter-internal-ctx.patch) */
++    esp_lv_adapter_display_bridge_v9_t *impl =
++        heap_caps_calloc(1, sizeof(*impl), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+     if (!impl) {
+         ESP_LOGE(TAG, "alloc bridge failed");
+         return NULL;

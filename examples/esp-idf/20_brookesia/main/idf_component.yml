@@ -1,0 +1,23 @@
+dependencies:
+  idf: ">=6.2.0"
+  # Same board package as the other examples in this folder. The panel is
+  # 1024x600 RGB565 even though the component id still says 800x480.
+  viewesmart/bsp_ues31s101h1024v600c_u:
+    version: "^1.0.0"
+    override_path: "../../../../bsp_ues31s101h1024v600c_u"
+  espressif/brookesia_system_super: "0.8.*"
+  # SystemCore refuses to start unless a service named "Device" is registered.
+  # Published 0.8.2 implements 9 functions; helper 0.8.5 declares 10.
+  espressif/brookesia_service_device:
+    version: "0.8.2"
+    override_path: "../components/brookesia_service_device"
+  # Registry 0.8.5 requires esp_lvgl_adapter 0.6.*, which cannot meet the
+  # BSP pin of 0.7.3. This copy only widens that one constraint.
+  espressif/brookesia_gui_lvgl:
+    version: "0.8.5"
+    override_path: "../components/brookesia_gui_lvgl"
+  espressif/esp_lvgl_adapter: "0.7.3"
+  # Wi-Fi / NetworkConnectivity HAL backends used by service_wifi and SNTP.
+  # Display HAL for this board is a local BSP wrapper in main/ (not adaptor LCD).
+  espressif/brookesia_hal_adaptor: "0.8.*"
+  joltwallet/littlefs: "1.*"
